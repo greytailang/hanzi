@@ -1,0 +1,722 @@
+.pinyin-page {
+  display: grid;
+  gap: .9rem;
+}
+
+.pinyin-page :is(h1, h2, h3, h4, p) {
+  margin-block: 0;
+}
+
+.pinyin-page [tabindex="-1"] {
+  scroll-margin-top: 1.5rem;
+}
+
+.pinyin-page > .intro {
+  margin-bottom: .25rem;
+}
+
+.pinyin-page h1,
+.course-title {
+  font-size: clamp(1.85rem, 4vw, 2.65rem);
+}
+
+.pinyin-main-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: .95rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.pinyin-main-tab {
+  display: inline-flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: .2rem .42rem;
+  min-height: 44px;
+  margin-block-end: -1px;
+  padding: .4rem .55rem;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  color: var(--soft);
+  background: transparent;
+  font-size: .92rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.pinyin-main-tab:first-child {
+  padding-inline-start: 0;
+}
+
+.pinyin-main-tab > .han {
+  font-size: 1.08rem;
+  white-space: nowrap;
+}
+
+.pinyin-main-tab[aria-selected="true"] {
+  border-block-end-color: var(--green);
+  color: var(--green);
+}
+
+.pinyin-main-tab[aria-selected="false"]:hover {
+  border-block-end-color: #a9b8a9;
+  color: var(--green);
+}
+
+.pinyin-main-tab:focus-visible {
+  outline-offset: 2px;
+  border-radius: .15rem;
+}
+
+.pinyin-panel > .lead {
+  max-width: 70ch;
+  margin-bottom: .55rem;
+}
+
+.pinyin-panel > .pinyin-chart {
+  margin-top: .9rem;
+}
+
+.pinyin-terms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: .65rem 0 0;
+  border-block: 1px solid var(--line);
+}
+
+.pinyin-terms > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 .65rem;
+  padding: .55rem 1rem;
+}
+
+.pinyin-terms > div + div {
+  border-inline-start: 1px solid var(--line);
+}
+
+.pinyin-terms dt {
+  font-weight: 700;
+}
+
+.pinyin-terms dd {
+  margin: 0;
+  color: var(--soft);
+}
+
+.pinyin-terms .han {
+  white-space: nowrap;
+}
+
+.pinyin-tabs {
+  margin-top: .6rem;
+}
+
+.pinyin-tabs .chip {
+  min-height: 44px;
+  font-size: .95rem;
+}
+
+.pinyin-chart .pinyin-directions {
+  margin: .75rem 0 1.1rem;
+}
+
+.pinyin-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+}
+
+.pinyin-group {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding: .85rem 0 1.05rem;
+  align-self: start;
+}
+
+.pinyin-group h3 {
+  margin-bottom: .6rem;
+  font-size: 1rem;
+}
+
+.pinyin-groups.finals .pinyin-group:nth-child(-n+2) {
+  grid-column: 1 / -1;
+}
+
+.pinyin-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.pinyin-groups.finals .pinyin-group:first-child .pinyin-tiles {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.pinyin-groups.finals .pinyin-group:nth-child(2) .pinyin-tiles {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.pinyin-groups.initials .pinyin-group:nth-child(3) .pinyin-tiles,
+.pinyin-groups.initials .pinyin-group:nth-child(4) .pinyin-tiles,
+.pinyin-groups.initials .pinyin-group:nth-child(6) .pinyin-tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pinyin-tile {
+  display: grid;
+  grid-template-rows: minmax(52px, auto) minmax(46px, auto);
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+
+.pinyin-tile[data-selected] {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+
+.pinyin-model,
+.pinyin-example {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .2rem .5rem;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: .38rem .52rem .38rem .7rem;
+  text-align: start;
+  color: var(--green);
+}
+
+.pinyin-model {
+  background: #eaf0e7;
+  border-radius: .61rem .61rem 0 0;
+}
+
+.pinyin-example {
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 .61rem .61rem;
+  background: var(--white);
+  color: var(--soft);
+}
+
+.pinyin-example .han {
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.pinyin-model svg,
+.pinyin-example svg,
+.pinyin-audio svg {
+  flex: 0 0 auto;
+}
+
+.pinyin-example svg {
+  width: .75rem;
+  height: .75rem;
+}
+
+.pinyin-tile button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .pinyin-model:hover,
+  .pinyin-example:hover {
+    background: #dce9dc;
+  }
+}
+
+.pinyin-symbol {
+  font-size: 1.52rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.pinyin-symbol small {
+  margin-inline-start: .25rem;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.pinyin-spelling {
+  background: var(--paper);
+}
+
+.pinyin-coach:empty {
+  display: none;
+}
+
+.pinyin-coach {
+  margin-top: .7rem;
+  padding: .7rem .85rem;
+  border-inline-start: 3px solid #8ca789;
+  border-radius: .25rem;
+  background: #eef2eb;
+  color: var(--soft);
+}
+
+.pinyin-coach .actions,
+.pinyin-comparison-grid .actions {
+  margin: .45rem 0 0;
+  gap: .45rem;
+}
+
+.pinyin-audio {
+  display: inline-flex;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .4rem .63rem;
+  font-size: .9rem;
+  line-height: 1.25;
+}
+
+.pinyin-comparisons {
+  border-top: 1px solid var(--line);
+  padding-top: .8rem;
+}
+
+.pinyin-comparisons summary {
+  margin: 0;
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 650;
+}
+
+.pinyin-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: .7rem;
+}
+
+.pinyin-tone-grid,
+.pinyin-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem;
+  align-items: start;
+}
+
+.pinyin-tone-grid h2,
+.pinyin-rules h2 {
+  font-size: 1.42rem;
+  margin-bottom: .55rem;
+}
+
+.pinyin-tone-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin-block: .85rem;
+}
+
+.pinyin-tone-card {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+
+.pinyin-tone-card .pinyin-tone-model {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .45rem .2rem .55rem;
+  border: 0;
+  border-radius: .6rem .6rem 0 0;
+  background: #eaf0e7;
+  color: var(--green);
+}
+
+.pinyin-tone-model .han {
+  font-size: 1.45rem;
+}
+
+.pinyin-tone-model small {
+  font-size: .82rem;
+  font-weight: 550;
+}
+
+.pinyin-tone-number {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  font-size: .9rem;
+}
+
+.pinyin-tone-shape {
+  flex: 0 0 auto;
+  color: var(--green);
+}
+
+.pinyin-tone-examples {
+  display: grid;
+}
+
+.pinyin-tone-examples .btn {
+  display: flex;
+  justify-content: center;
+  gap: .15rem;
+  min-height: 44px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: .25rem .2rem;
+  background: transparent;
+}
+
+.pinyin-tone-examples .btn:last-child {
+  border-radius: 0 0 .6rem .6rem;
+}
+
+.pinyin-tone-examples .btn svg {
+  width: .72rem;
+}
+
+.pinyin-tone-examples .btn .han {
+  font-size: 1.13rem;
+  line-height: 1.45;
+}
+
+.pinyin-tone-practice .chips {
+  margin-block: .7rem;
+}
+
+.pinyin-tone-practice .actions {
+  margin-block: .8rem .5rem;
+}
+
+.pinyin-tone-practice .choices {
+  margin-block: .65rem;
+}
+
+.pinyin-tone-choices .choice {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+}
+
+.pinyin-tone-practice .feedback:not(:empty) {
+  margin-bottom: .35rem;
+}
+
+.pinyin-note {
+  padding: 1.1rem;
+  background: #efefe6;
+  border-radius: .8rem;
+  color: var(--soft);
+  line-height: 1.55;
+}
+
+.pinyin-note h2,
+.pinyin-note h3,
+.pinyin-note h4 {
+  color: var(--ink);
+}
+
+.pinyin-note h2 .han,
+.pinyin-note h3 .han {
+  margin-inline-end: .25em;
+}
+
+.pinyin-note h3 {
+  margin-bottom: .4rem;
+  font-size: 1.1rem;
+}
+
+.pinyin-note h4 {
+  font-size: .98rem;
+  line-height: 1.4;
+}
+
+.pinyin-note .annotated-han {
+  white-space: nowrap;
+}
+
+.pinyin-sandhi {
+  grid-column: 1 / -1;
+}
+
+.pinyin-yi {
+  border-radius: .6rem;
+  padding: .9rem;
+  background: var(--white);
+}
+
+.pinyin-rule-cases {
+  margin-top: .55rem;
+}
+
+.pinyin-rule-case {
+  display: grid;
+  gap: .5rem;
+  padding: .62rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.pinyin-rule-case p,
+.pinyin-rule-pair p {
+  margin-top: .24rem;
+}
+
+.pinyin-yi .pinyin-rule-case {
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: .7rem 1rem;
+}
+
+.pinyin-rule-case:last-child {
+  padding-bottom: 0;
+}
+
+.pinyin-rule-examples {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.pinyin-rule-examples .btn,
+.pinyin-sandhi-example .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  gap: .4rem;
+  padding: .32rem .55rem;
+  border-radius: .5rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--green);
+}
+
+.pinyin-rule-sample-text {
+  display: grid;
+  justify-items: start;
+  gap: .18rem;
+}
+
+.pinyin-rule-sample-text .han {
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.pinyin-rule-sample-text rt,
+.pinyin-tone-examples rt {
+  font-size: .68rem;
+}
+
+.pinyin-rule-sample-text small {
+  font-size: .82rem;
+  color: var(--soft);
+  line-height: 1.2;
+  font-weight: 450;
+}
+
+.pinyin-polyphones {
+  margin-top: 1rem;
+}
+
+.pinyin-polyphones > p {
+  margin-block: .75rem;
+  max-width: 75ch;
+}
+
+.pinyin-polyphone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: .6rem;
+  margin-block: .9rem;
+}
+
+.pinyin-polyphone-card {
+  padding: .75rem;
+  border-radius: .55rem;
+  background: var(--paper);
+}
+
+.pinyin-polyphone-card h3 {
+  font-size: 1.45rem;
+  margin-bottom: .45rem;
+}
+
+.pinyin-polyphone-card .pinyin-rule-examples {
+  display: grid;
+}
+
+.pinyin-polyphone-card .btn:hover {
+  border-color: var(--green);
+}
+
+.pinyin-polyphone-card .btn svg {
+  flex-shrink: 0;
+}
+
+.pinyin-polyphone-check {
+  border-top: 1px solid var(--line);
+}
+
+.pinyin-polyphone-check p {
+  margin-top: .6rem;
+}
+
+.pinyin-rule-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem 1.4rem;
+  margin-top: .85rem;
+}
+
+.pinyin-rule-pair .pinyin-rule-examples,
+.pinyin-sandhi-compare {
+  margin-top: .55rem;
+}
+
+.pinyin-sandhi-compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .8rem;
+}
+
+.pinyin-sandhi-example {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+@media (max-width: 900px) {
+  .pinyin-groups.finals .pinyin-group:nth-child(2) .pinyin-tiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .pinyin-terms > div {
+    display: block;
+    padding-inline: .65rem;
+  }
+}
+
+@media (max-width: 710px) {
+  .pinyin-groups,
+  .pinyin-tone-grid,
+  .pinyin-rules,
+  .pinyin-rule-pair,
+  .pinyin-comparison-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pinyin-groups.finals .pinyin-group:first-child .pinyin-tiles,
+  .pinyin-groups.finals .pinyin-group:nth-child(2) .pinyin-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pinyin-terms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pinyin-terms > div {
+    display: grid;
+    grid-template-columns: minmax(84px, 6rem) minmax(0, 1fr);
+    align-items: center;
+    padding: .35rem .25rem;
+  }
+
+  .pinyin-terms > div + div {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .pinyin-main-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: .35rem;
+  }
+
+  .pinyin-main-tab {
+    flex-direction: column;
+    align-items: center;
+    padding-inline: .16rem;
+    font-size: .86rem;
+    text-align: center;
+  }
+
+  .pinyin-main-tab:first-child {
+    padding-inline-start: .16rem;
+  }
+
+  .pinyin-yi .pinyin-rule-case {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pinyin-group {
+    padding-bottom: .85rem;
+  }
+
+  .pinyin-chart {
+    padding-inline: .8rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .pinyin-main-tab > .han {
+    font-size: clamp(.84rem, 4vw, 1.02rem);
+  }
+
+  .pinyin-panel .pinyin-terms {
+    font-size: .88rem;
+  }
+
+  .pinyin-tone-list,
+  .pinyin-tone-choices {
+    gap: .3rem;
+  }
+
+  .pinyin-tone-choices .choice {
+    padding-inline: .42rem;
+  }
+
+  .pinyin-note,
+  .pinyin-yi {
+    padding-inline: .65rem;
+  }
+
+  .pinyin-terms dt > span:not(.han) {
+    display: block;
+  }
+
+  .pinyin-groups.finals .pinyin-group:nth-child(n+3) .pinyin-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pinyin-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pinyin-tabs .chip {
+    padding-inline: .35rem;
+  }
+
+  .pinyin-model,
+  .pinyin-example {
+    padding-inline: .43rem;
+  }
+
+  .pinyin-symbol {
+    font-size: 1.36rem;
+  }
+}
+
+.pinyin-chart .pinyin-usage {
+  margin: 0 0 .8rem;
+  font-size: .9rem;
+}
