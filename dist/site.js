@@ -236,9 +236,9 @@ function play(ids, button, slow = false) {
  };
  const playNext=()=>{
   const filename=filenames.shift();
-  player.src='audio/'+encodeURIComponent(filename)+'.mp3'+(filename.startsWith('pinyin-')?'?isolated=2':'?clear=1');
+  player.src='audio/'+encodeURIComponent(filename)+'.mp3'+(filename.startsWith('pinyin-')?'?isolated=3':'?clear=1');
   player.preservesPitch=true;
-  player.playbackRate=slow ? .82 : 1;
+  player.playbackRate=slow ? .72 : 1;
   player.play().catch(onFailure);
  };
  player.addEventListener('playing',()=>{
@@ -246,7 +246,7 @@ function play(ids, button, slow = false) {
  });
  player.addEventListener('ended',()=>{
   if(activeAudio?.player!==player) return;
-  if(filenames.length) playNext();
+  if(filenames.length) setTimeout(()=>{if(activeAudio?.player===player)playNext();},650);
   else stopAudio();
  });
  player.addEventListener('error',onFailure,{once:true});
@@ -334,7 +334,7 @@ function pinyinChart() {
  return `<section class="panel pinyin-chart" id="pinyin-sounds" aria-labelledby="pinyin-sounds-title">
  <h2 id="pinyin-sounds-title">${t('Sound chart','Tabla de sonidos')}</h2>
  <div class="chips pinyin-tabs" role="group" aria-label="${t('Sound groups','Grupos de sonidos')}">${soundGroups.slice(0,2).map((group,i)=>chip('chart',i,pair(group.title),i===chartTab)).join('')}</div>
- <p class="muted pinyin-directions">${t('Tap the pinyin to hear just the initial or final. Tap the character below to hear the full syllable and its tone.','Toca el pinyin para escuchar solo la inicial o la final. Toca el carácter de abajo para escuchar la sílaba completa con su tono.')}</p>
+ <p class="muted pinyin-directions">${t('Tap the pinyin for a slow, repeated sound model. Tap the character below for a slow full syllable with its tone. Some vowel-only syllables (yi, wu, yu) naturally sound similar to their final.','Toca el pinyin para oír el sonido lento y repetido. Toca el carácter para oír la sílaba completa y lenta con su tono. Algunas sílabas vocálicas (yi, wu, yu) suenan similares a su final.')}</p>
  <div class="pinyin-groups ${chart.id}">
  ${chart.groups.map((row,index)=>`<section class="pinyin-group" data-pinyin-group="${index}">
   <h3>${pair(row.title)}</h3>
@@ -731,7 +731,7 @@ document.addEventListener('click', event => {
     coach.innerHTML=index===row?chartSelection(chart,row):'';
    });
   }
-  play(d.chartClip==='both'?[cell.model,id]:d.chartClip==='model'?cell.model:id,b);
+  play(d.chartClip==='both'?[cell.model,id]:d.chartClip==='model'?cell.model:id,b,d.chartClip==='example');
   return;
  }
  if (d.toneMode) {
