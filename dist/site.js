@@ -3,7 +3,7 @@ const read = (key, fallback) => {
  try { return JSON.parse(localStorage.getItem('hanzi-lab-' + key)) ?? fallback; }
  catch { return fallback; }
 };
-const save = (key, value) => {
+let save = (key, value) => {
  try {
   localStorage.setItem('hanzi-lab-' + key, JSON.stringify(value));
   return true;
