@@ -1,9 +1,9 @@
-// Public Firebase Web App configuration. Access is enforced by Authentication and Firestore rules.
+// Public Firebase web configuration. Private progress is protected by Firestore rules.
 const firebaseProgressConfig = {
-  "apiKey": "AIzaSyCmS33S3UkiougUVOzG7LjgfEsNiyJ3wfI",
-  "authDomain": "hanzi-89a9a.firebaseapp.com",
-  "projectId": "hanzi-89a9a",
-  "storageBucket": "hanzi-89a9a.firebasestorage.app",
-  "messagingSenderId": "104543332492",
-  "appId": "1:104543332492:web:1f9620119301a3912473a9"
+  "apiKey": "AIzaSyB1ywJu2V3RMa_ClrE-doBPrqcAA7UUVrE",
+  "authDomain": "tool-1c6dc.firebaseapp.com",
+  "projectId": "tool-1c6dc",
+  "storageBucket": "tool-1c6dc.firebasestorage.app",
+  "messagingSenderId": "1045363880037",
+  "appId": "1:1045363880037:web:4f7ffade1a4dfd2ce8968c"
 };
