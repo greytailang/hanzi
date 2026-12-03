@@ -244,3 +244,5 @@
 #progress-account {margin-top:1rem;padding-top:.65rem;border-top:1px solid var(--line)}
 @media(max-width:620px){.header-tools{order:1}}
 @media(max-width:460px){.lab-usage-words{grid-template-columns:minmax(0,1fr)}}
+
+.progress-trigger.account-avatar{position:relative;width:34px;height:34px;min-width:34px;padding:0;border-radius:50%;overflow:hidden;background:var(--green);color:var(--white);border:1px solid var(--line);display:grid;place-items:center}.account-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#progress-dialog{width:min(440px,calc(100vw - 32px));box-sizing:border-box;max-height:85dvh;overflow:auto}#progress-identity{display:grid;gap:4px;overflow-wrap:anywhere}#progress-identity small{color:var(--soft)}#progress-status{font-size:.9rem;color:var(--soft)}.progress-backups{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}.progress-backups summary{cursor:pointer;color:var(--soft);font-size:.9rem}.progress-backups .actions{margin-top:14px;flex-wrap:wrap}#progress-logout{margin-top:24px}#progress-logout .btn{font-size:.85rem;color:var(--soft)}

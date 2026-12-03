@@ -81,6 +81,7 @@ function queueCloudSave(){
    if(!cloudReady || progressUser?.uid!==uid)return;
    const local=studySnapshot();
    await progressCloud.save(existing=>existing?mergeStudyProgress(local,checkedProgress(existing),true):local);
+   progressStatus('Synced with your account.','Sincronizado con tu cuenta.');
   }).catch(()=>progressStatus('Could not sync progress. It remains saved in this browser.','No se pudo sincronizar el progreso. Sigue guardado en este navegador.'));
  },900);
 }
@@ -116,39 +117,51 @@ async function syncOnSignIn(user){
 }
 
 function updateStudyProgressLanguage(){
- $('#progress-open').textContent=firebaseProgressConfig && !progressUser?t('Sign in','Iniciar sesión'):t('Progress','Progreso');
+ const button=$('#progress-open');
+ button.classList.toggle('account-avatar',!!progressUser);
+ button.replaceChildren();
+ button.setAttribute('aria-label',t('Account and sync','Cuenta y sincronización'));
+ if(!progressUser){button.textContent=t('Sign in / Sync','Acceder / Sincronizar');return;}
+ const fallback=document.createElement('span');
+ fallback.textContent=(progressUser.displayName||progressUser.email||'?').trim().charAt(0).toUpperCase();
+ button.append(fallback);
+ if(progressUser.photoURL){
+  const photo=document.createElement('img');photo.alt='';photo.referrerPolicy='no-referrer';
+  photo.addEventListener('error',()=>photo.remove());photo.src=progressUser.photoURL;button.append(photo);
+ }
 }
-
-function progressStatus(en,es){$('#progress-status').textContent=t(en,es);}
+let progressMessage=['Progress is saved on this device.','El progreso se guarda en este dispositivo.'];
+function progressStatus(en,es){
+ progressMessage=[en,es];
+ const status=$('#progress-status');if(status)status.textContent=t(en,es);
+}
 function accountButton(action,en,es){
  return '<button type="button" class="btn" data-progress="'+action+'"'+(progressBusy?' disabled':'')+'>'+t(en,es)+'</button>';
 }
-
 function updateProgressAccount(){
- const box=$('#progress-account');
- if(!box)return;
- if(!firebaseProgressConfig || cloudUnavailable){
-  box.innerHTML='<p class="muted">'+t('Google sign-in is not available yet.','El acceso con Google aún no está disponible.')+'</p>';
- }else if(!progressCloud){
-  box.textContent=t('Loading Google sign-in…','Cargando el acceso con Google…');
- }else if(!progressUser){
-  box.innerHTML=accountButton('login','Sign in with Google','Iniciar sesión con Google');
- }else{
-  box.innerHTML='<p class="muted">'+t(cloudReady?'Progress syncs automatically with your account.':'Loading account progress…',cloudReady?'El progreso se sincroniza automáticamente con tu cuenta.':'Cargando el progreso de la cuenta…')+'</p><div class="actions">'+accountButton('logout','Sign out','Cerrar sesión')+'</div>';
+ const box=$('#progress-account');if(!box)return;
+ const identity=$('#progress-identity');identity.replaceChildren();
+ if(progressUser){
+  const name=document.createElement('strong');name.textContent=progressUser.displayName||progressUser.email||t('Your account','Tu cuenta');identity.append(name);
+  if(progressUser.email){const email=document.createElement('small');email.textContent=progressUser.email;identity.append(email);}
  }
+ if(!firebaseProgressConfig||cloudUnavailable)box.textContent=t('Google sign-in is unavailable. You can keep learning.','El acceso con Google no está disponible. Puedes seguir estudiando.');
+ else if(!progressCloud)box.textContent=t('Loading sign-in…','Cargando el acceso…');
+ else if(!progressUser)box.innerHTML=accountButton('login','Sign in with Google','Iniciar sesión con Google');
+ else box.innerHTML=accountButton('retry',cloudReady?'Sync now':'Retry sync',cloudReady?'Sincronizar ahora':'Reintentar sincronización');
+ $('#progress-logout').innerHTML=progressUser?accountButton('logout','Sign out','Cerrar sesión'):'';
+ const restore=$('#progress-restore');restore.hidden=!progressUser;
+ progressStatus(...progressMessage);
 }
-
 function openProgress(){
  const dialog=$('#progress-dialog');
- dialog.innerHTML=`<div class="progress-title-row"><h2 id="progress-title">${t('Study progress','Progreso de estudio')}</h2>
- <form method="dialog"><button class="btn" aria-label="${t('Close','Cerrar')}">×</button></form></div>
- <p>${t('Progress is saved in this browser and syncs automatically when you sign in. You can also export a backup.','El progreso se guarda en este navegador y se sincroniza automáticamente al iniciar sesión. También puedes exportar una copia.')}</p>
- <div class="actions"><button type="button" class="btn" data-progress="export">${t('Export backup','Exportar copia')}</button>
- <button type="button" class="btn" data-progress="import">${t('Import backup','Importar copia')}</button>
- <input id="progress-file" type="file" accept=".json,application/json" hidden></div>
- <div id="progress-account"></div><p id="progress-status" role="status"></p>`;
- updateProgressAccount();
- dialog.showModal();
+ dialog.innerHTML=`<div class="progress-title-row"><h2 id="progress-title">${t('Account & sync','Cuenta y sincronización')}</h2><form method="dialog"><button class="btn" aria-label="${t('Close','Cerrar')}">×</button></form></div>
+ <div id="progress-identity"></div><p id="progress-status" role="status"></p>
+ <div id="progress-account"></div>
+ <details class="progress-backups"><summary>${t('Backup & restore','Copias y recuperación')}</summary>
+ <div class="actions"><button type="button" class="btn" data-progress="export">${t('Export backup','Exportar copia')}</button><button type="button" class="btn" data-progress="import">${t('Import backup','Importar copia')}</button><button type="button" id="progress-restore" class="btn" data-progress="restore">${t('Restore from account','Restaurar de mi cuenta')}</button></div>
+ <input id="progress-file" type="file" accept=".json,application/json" hidden></details><div id="progress-logout"></div>`;
+ updateProgressAccount();dialog.showModal();
 }
 
 function exportProgress(){
@@ -167,6 +180,7 @@ async function onProgressClick(event){
  $('#progress-account').querySelectorAll('button').forEach(button=>button.disabled=true);
  try{
   if(action==='login')await progressCloud.login();
+  if(action==='retry'){await syncOnSignIn(progressUser);}
   if(action==='logout'){cloudReady=false;clearTimeout(cloudTimer);await progressCloud.logout();}
   if(action==='save'){
    const local=studySnapshot();
@@ -205,6 +219,7 @@ function initStudyProgress(){
   progressCloud.watch(user=>{
    if(progressUser?.uid===user?.uid)return;
    progressUser=user;cloudReady=false;clearTimeout(cloudTimer);
+   progressStatus(user?'Loading account progress…':'Progress is saved on this device.',user?'Cargando el progreso de la cuenta…':'El progreso se guarda en este dispositivo.');
    updateStudyProgressLanguage();updateProgressAccount();
    if(user)syncOnSignIn(user);
   });
@@ -212,3 +227,4 @@ function initStudyProgress(){
 }
 render();
 initStudyProgress();
+updateStudyProgressLanguage();

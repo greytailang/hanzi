@@ -53,8 +53,8 @@ for (const group of soundGroups) {
    const id = 'chart-'+group.id+'-'+row+'-'+column;
    audioText[id] = word;
    audioReading.set(id,pinyin);
-   const model = group.id==='finals' || (group.id==='initials' && row<6)
-    ? 'pinyin-'+group.id+'-'+row+'-'+column : '';
+   // Independent teaching recordings await phonetic review. Never use cropped syllables.
+   const model = '';
    return {sound, word, pinyin, id, model};
   })
  }));

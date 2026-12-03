@@ -12,7 +12,7 @@ for(const entry of data.entries){
  for(const word of entry.compounds)assert.equal([...word.word].filter(c=>/\p{Script=Han}/u.test(c)).length,word.syllables.length,word.word);
  assert.equal([...entry.sentence.text].filter(c=>/\p{Script=Han}/u.test(c)).length,entry.sentence.syllables.length,entry.character+' sentence');
 }
-const node={addEventListener(){},setAttribute(){},focus(){},innerHTML:'',textContent:'',classList:{add(){},remove(){}}};
+const node={addEventListener(){},setAttribute(){},focus(){},replaceChildren(){},innerHTML:'',textContent:'',classList:{add(){},remove(){},toggle(){}}};
 const storage=new Map([
  ['hanzi-lab-course-order-v2','true'],['hanzi-lab-course-order-v3','true'],
  ['hanzi-lab-course-house-v1','true'],['hanzi-lab-unit','12'],

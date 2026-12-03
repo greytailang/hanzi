@@ -334,7 +334,7 @@ function pinyinChart() {
  return `<section class="panel pinyin-chart" id="pinyin-sounds" aria-labelledby="pinyin-sounds-title">
  <h2 id="pinyin-sounds-title">${t('Sound chart','Tabla de sonidos')}</h2>
  <div class="chips pinyin-tabs" role="group" aria-label="${t('Sound groups','Grupos de sonidos')}">${soundGroups.slice(0,2).map((group,i)=>chip('chart',i,pair(group.title),i===chartTab)).join('')}</div>
- <p class="muted pinyin-directions">${t('Tap the pinyin for a slow, repeated sound model. Tap the character below for a slow full syllable with its tone. Some vowel-only syllables (yi, wu, yu) naturally sound similar to their final.','Toca el pinyin para oír el sonido lento y repetido. Toca el carácter para oír la sílaba completa y lenta con su tono. Algunas sílabas vocálicas (yi, wu, yu) suenan similares a su final.')}</p>
+ <p class="muted pinyin-directions">${t('Independent teaching recordings are being replaced. Character buttons play the existing full-syllable examples; these are not independent sound models.','Estamos reemplazando las grabaciones didácticas independientes. Los botones de caracteres reproducen los ejemplos actuales de sílabas completas, no modelos de sonidos independientes.')}</p>
  <div class="pinyin-groups ${chart.id}">
  ${chart.groups.map((row,index)=>`<section class="pinyin-group" data-pinyin-group="${index}">
   <h3>${pair(row.title)}</h3>

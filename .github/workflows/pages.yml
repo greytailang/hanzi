@@ -20,11 +20,6 @@ jobs:
       - uses: actions/checkout@v6
       - name: Restore audio and stroke data
         run: cat media/hanzi-media-* | tar -xz -C dist
-      - name: Prepare slow pinyin teaching audio
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-          python3 scripts/slow-pinyin-audio.py
       - name: Check learning content
         run: node scripts/check-book-learning.mjs
       - uses: actions/configure-pages@v5
