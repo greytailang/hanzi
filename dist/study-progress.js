@@ -2,6 +2,8 @@ const progressUnit=value=>Number.isInteger(value) && value>=0 && value<units.len
 const progressCard=/^(?:\d+-\d+|(?:book|foundation)-\p{Script=Han})$/u;
 const progressModules=['characters','pinyin'];
 let progressCloud, progressUser, cloudUnavailable=false, progressBusy=false;
+let cloudReady=false, cloudTimer, cloudQueue=Promise.resolve(), restoringCloud=false;
+const cloudKeys=/^(?:complete|course-done|unit|known-cards|review-cards|writing-\d+)$/;
 
 function studySnapshot(){
  const drafts={};
@@ -65,6 +67,54 @@ function restoreStudyProgress(incoming){
  return Object.keys(current.drafts).some(key=>incoming.drafts[key] && incoming.drafts[key]!==current.drafts[key]);
 }
 
+function hasStudyProgress(data){
+ return data.modules.length>0 || data.courses.length>0 || data.known.length>0
+  || data.review.length>0 || Object.keys(data.drafts).length>0;
+}
+
+function queueCloudSave(){
+ if(!cloudReady || !progressUser || restoringCloud)return;
+ clearTimeout(cloudTimer);
+ cloudTimer=setTimeout(()=>{
+  const uid=progressUser.uid;
+  cloudQueue=cloudQueue.catch(()=>{}).then(async()=>{
+   if(!cloudReady || progressUser?.uid!==uid)return;
+   const local=studySnapshot();
+   await progressCloud.save(existing=>existing?mergeStudyProgress(local,checkedProgress(existing),true):local);
+  }).catch(()=>progressStatus('Could not sync progress. It remains saved in this browser.','No se pudo sincronizar el progreso. Sigue guardado en este navegador.'));
+ },900);
+}
+
+const browserSave=save;
+save=(key,value)=>{
+ const stored=browserSave(key,value);
+ if(stored && cloudKeys.test(key))queueCloudSave();
+ return stored;
+};
+
+async function syncOnSignIn(user){
+ cloudReady=false;
+ clearTimeout(cloudTimer);
+ const local=studySnapshot();
+ try{
+  const remote=await progressCloud.restore();
+  if(progressUser?.uid!==user.uid)return;
+  if(remote){
+   const cloud=checkedProgress(remote);
+   const merged=mergeStudyProgress(cloud,local,true);
+   restoringCloud=true;
+   try{restoreStudyProgress(merged);}finally{restoringCloud=false;}
+  }
+  cloudReady=true;
+  // Never create an empty cloud document just by signing in.
+  if(hasStudyProgress(studySnapshot()))queueCloudSave();
+  progressStatus('Progress is synced with your account.','El progreso se sincroniza con tu cuenta.');
+ }catch{
+  if(progressUser?.uid===user.uid)progressStatus('Cloud progress could not load. This browser still saves your work.','No se pudo cargar el progreso de la nube. Este navegador sigue guardando tu trabajo.');
+ }
+ updateProgressAccount();
+}
+
 function updateStudyProgressLanguage(){
  $('#progress-open').textContent=firebaseProgressConfig && !progressUser?t('Sign in','Iniciar sesión'):t('Progress','Progreso');
 }
@@ -84,10 +134,7 @@ function updateProgressAccount(){
  }else if(!progressUser){
   box.innerHTML=accountButton('login','Sign in with Google','Iniciar sesión con Google');
  }else{
-  box.innerHTML='<p class="muted">'+t('Cloud backups include completed lessons, cards and saved writing.','Las copias en la nube incluyen lecciones, fichas y textos guardados.')+'</p><div class="actions">'+
-   accountButton('save','Save to account','Guardar en mi cuenta')+
-   accountButton('restore','Restore from account','Restaurar de mi cuenta')+
-   accountButton('logout','Sign out','Cerrar sesión')+'</div>';
+  box.innerHTML='<p class="muted">'+t(cloudReady?'Progress syncs automatically with your account.':'Loading account progress…',cloudReady?'El progreso se sincroniza automáticamente con tu cuenta.':'Cargando el progreso de la cuenta…')+'</p><div class="actions">'+accountButton('logout','Sign out','Cerrar sesión')+'</div>';
  }
 }
 
@@ -95,7 +142,7 @@ function openProgress(){
  const dialog=$('#progress-dialog');
  dialog.innerHTML=`<div class="progress-title-row"><h2 id="progress-title">${t('Study progress','Progreso de estudio')}</h2>
  <form method="dialog"><button class="btn" aria-label="${t('Close','Cerrar')}">×</button></form></div>
- <p>${t('Your progress is saved in this browser. Export a backup to take it to a different browser or site.','Tu progreso se guarda en este navegador. Exporta una copia para llevarlo a otro navegador o sitio.')}</p>
+ <p>${t('Progress is saved in this browser and syncs automatically when you sign in. You can also export a backup.','El progreso se guarda en este navegador y se sincroniza automáticamente al iniciar sesión. También puedes exportar una copia.')}</p>
  <div class="actions"><button type="button" class="btn" data-progress="export">${t('Export backup','Exportar copia')}</button>
  <button type="button" class="btn" data-progress="import">${t('Import backup','Importar copia')}</button>
  <input id="progress-file" type="file" accept=".json,application/json" hidden></div>
@@ -120,7 +167,7 @@ async function onProgressClick(event){
  $('#progress-account').querySelectorAll('button').forEach(button=>button.disabled=true);
  try{
   if(action==='login')await progressCloud.login();
-  if(action==='logout')await progressCloud.logout();
+  if(action==='logout'){cloudReady=false;clearTimeout(cloudTimer);await progressCloud.logout();}
   if(action==='save'){
    const local=studySnapshot();
    await progressCloud.save(existing=>existing?mergeStudyProgress(local,checkedProgress(existing),true):local);
@@ -155,7 +202,12 @@ function initStudyProgress(){
  });
  if(firebaseProgressConfig)import('./progress-cloud.mjs').then(({connectProgressCloud})=>{
   progressCloud=connectProgressCloud(firebaseProgressConfig);
-  progressCloud.watch(user=>{progressUser=user;updateStudyProgressLanguage();updateProgressAccount();});
+  progressCloud.watch(user=>{
+   if(progressUser?.uid===user?.uid)return;
+   progressUser=user;cloudReady=false;clearTimeout(cloudTimer);
+   updateStudyProgressLanguage();updateProgressAccount();
+   if(user)syncOnSignIn(user);
+  });
  }).catch(()=>{cloudUnavailable=true;updateProgressAccount();});
 }
 render();
