@@ -386,7 +386,6 @@ function chartSelection(chart,row) {
   ${partner?' '+t('Hold a palm in front of your mouth to feel the difference in airflow.','Pon la palma frente a la boca para notar la diferencia de aire.'):''}</p>
   <div class="actions">
    ${model?`<button class="btn pinyin-audio" data-chart-clip="both" data-pinyin-cell="${id}">${pinyinIcon}${t('Hear both','Oír ambos')}</button>`:''}
-   ${pinyinSpeech(id,t('Slow example','Ejemplo lento'),'data-audio-slow')}
    ${partner?pinyinSpeech(partner.model,t('Compare with','Compara con')+' '+partner.sound):''}
   </div>`;
 }
