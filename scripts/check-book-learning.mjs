@@ -27,7 +27,7 @@ async function boot(){
  });
  const scripts=[...html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g)];
  for(const match of scripts){
-  const script=match[0].match(/src="(pronunciation-data|site|course-data|learning-views|character-usage|course-conversations|book-learning|firebase-config|study-progress)\.js(?:\?[^"]*)?"/)?.[1];
+  const script=match[0].match(/src="(pronunciation-data|site|course-data|learning-views|character-usage|course-conversations|book-learning|firebase-config|human-pronunciation|study-progress)\.js(?:\?[^"]*)?"/)?.[1];
   if(script)vm.runInContext(fs.readFileSync('dist/'+script+'.js','utf8'),context);
   else if(match[1].trim())vm.runInContext(match[1],context);
  }
@@ -74,3 +74,10 @@ for(let run=0;run<2;run++){
  }
 }
 console.log('250 unique characters, 16 units, every course step and library card, stroke data and reload migration verified.');
+
+const humanContext=await boot();
+for(const e of data.entries){
+ const markup=vm.runInContext('mandarinButton('+JSON.stringify(e.character)+','+JSON.stringify(e.reading)+')',humanContext);
+ assert(markup.includes('data-audio="human-'),e.character+' uses human recording');
+}
+console.log('250 textbook character buttons select human recordings.');

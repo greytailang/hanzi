@@ -342,7 +342,7 @@ function pinyinChart() {
   <div class="pinyin-coach" aria-live="polite">${row.cells.some(cell=>cell.id===selectedSound)?chartSelection(chart,index):''}</div>
  </section>`).join('')}
  </div>
- <p class="pinyin-usage muted">${chart.id==='finals'
+ <p class="muted"><a href="HUMAN-AUDIO-SOURCES.txt" target="_blank" rel="noopener">${t('Human syllable recordings: CNS11643 · Source & license','Grabaciones humanas: CNS11643 · Fuente y licencia')}</a></p><p class="pinyin-usage muted">${chart.id==='finals'
   ? t('Spelling tip: iou, uei and uen become iu, ui and un after an initial. The dots on ü are omitted after j, q, x and y.','Ortografía: iou, uei y uen se escriben iu, ui y un después de una inicial. Los puntos de ü se omiten tras j, q, x e y.')
   : t('Listen for a puff of air in p, t, k, q, ch and c. In yi and wu, y and w mark the spelling of the starting vowel.','Escucha el soplo de aire en p, t, k, q, ch y c. En yi y wu, y y w indican cómo se escribe la vocal inicial.')}</p>
  <details class="pinyin-comparisons"><summary>${t('Easy-to-misread syllables','Sílabas que se suelen pronunciar mal')}</summary>

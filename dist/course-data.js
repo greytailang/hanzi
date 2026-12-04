@@ -372,6 +372,9 @@ const unambiguousCharacters={
 };
 function mandarinButton(text,reading,id,label=t('Listen','Escuchar')){
  const normalized=readingKey(reading);
+ if(text.length===1 && typeof humanSyllables!=='undefined' && humanSyllables[normalized]){
+  const humanId='human-'+normalized;audioFiles[humanId]=humanSyllables[normalized];return speech(humanId,label);
+ }
  const key=text+'|'+normalized;
  const known=wordRecording.get(text);
  const matched=recordingsByReading.get(key) || contextualPronunciations[key];
