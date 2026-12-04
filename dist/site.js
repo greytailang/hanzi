@@ -730,7 +730,7 @@ document.addEventListener('click', event => {
     coach.innerHTML=index===row?chartSelection(chart,row):'';
    });
   }
-  play(d.chartClip==='both'?[cell.model,id]:d.chartClip==='model'?cell.model:id,b,d.chartClip==='example');
+  play(d.chartClip==='both'?[cell.model,id]:d.chartClip==='model'?cell.model:id,b);
   return;
  }
  if (d.toneMode) {
